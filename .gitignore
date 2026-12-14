@@ -16,6 +16,7 @@ bin/
 obj/
 build/
 dist/
+Releases/
 
 # Linker-/Compiler-Fehler- und temporaere Dateien
 *.err
