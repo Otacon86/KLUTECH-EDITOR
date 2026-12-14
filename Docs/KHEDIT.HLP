@@ -1,0 +1,17 @@
+KLUTECH EDITOR v0.2701 - STEUERUNG & HILFE
+==========================================
+Hauptfenster:
+  Tippen        Text eingeben (Einfuegen / Ueberschreiben mit EINFG)
+  Pfeiltasten   Cursor bewegen | POS1 / ENDE: Zeilenanfang / -ende
+  BILD hoch/run Seitenweise blaettern
+  F1            Hilfe / Info anzeigen
+  F2            Datei speichern
+  F3            Weitersuchen
+  F10 / ALT+D   Menueleiste / Datei-Menue oeffnen
+  ESC           Programm beenden
+
+Speichern / Oeffnen-Dialog:
+  TAB           Naechstes Feld / Button
+  Pfeile        Eintrag in Liste waehlen | EINGABE: Ordner/Laufwerk/Datei
+  ALT+O / ALT+A / ALT+H: OK / Abbrechen / Hilfe waehlen
+  ESC           Dialog abbrechen

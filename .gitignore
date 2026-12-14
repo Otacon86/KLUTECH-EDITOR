@@ -1,0 +1,31 @@
+# KLUTECH-EDITOR - Git-Ignore
+# Open Watcom Build-Artefakte und temporaere Dateien ausschliessen.
+
+# Objekt-/Karten-/Symboldateien
+*.obj
+*.map
+*.sym
+
+# Ausfuehrbare Dateien (DOS .COM / .EXE)
+*.exe
+*.COM
+*.com
+
+# Build-Ausgabe
+bin/
+obj/
+build/
+dist/
+
+# Linker-/Compiler-Fehler- und temporaere Dateien
+*.err
+*.tmp
+*.bak
+
+# System-Dateien
+.DS_Store
+Thumbs.db
+
+# Environment
+.env*
+!.env.example

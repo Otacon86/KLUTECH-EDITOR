@@ -1,0 +1,26 @@
+# .clineignore - KLUTECH-EDITOR
+# Temporaere Build-/Objektdateien, Map-/Symboldateien und unnoetige Artefakte
+# vom Open Watcom Build (d:\watcom) ausschliessen.
+
+# Assembler-/Compiler-Objektdateien
+*.obj
+
+# Linker-Karten- und Symboldateien
+*.map
+*.sym
+
+# Ausfuehrbare Dateien (DOS .COM / .EXE)
+*.exe
+*.com
+*.COM
+
+# Build-Ausgabeverzeichnisse
+bin/
+obj/
+
+# Linker-/Compiler-Fehler- und temporaere Dateien
+*.err
+*.cd
+*.tmp
+*.bak
+~$

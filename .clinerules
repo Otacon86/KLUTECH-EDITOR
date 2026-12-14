@@ -1,0 +1,60 @@
+# .clinerules - Projektregeln fuer KLUTECH EDITOR
+# Gültig: Open Watcom unter d:\watcom, C/ASM-Struktur in src/KHEdit,
+#         Build-Ausgabe unter bin\
+
+# 1. Toolchain (Open Watcom)
+#   - WATCOM = d:\watcom
+#   - Compiler : wcc  (Open Watcom C, 16-Bit)
+#   - Assembler: wasm (Open Watcom Assembler)
+#   - Linker   : wlink (Open Watcom Linker)
+#   - build.bat richtet die Umgebung selbst ein (owsetenv.bat, WATCOM, PATH,
+#     LIB, INCLUDE), sodass kein vorheriger manueller owsetenv-Aufruf noetig ist.
+
+# 2. Quellen und Ausgabe
+#   - Quellen : src/KHEdit/khedit.c, src/KHEdit/ui.asm, src/KHEdit/ui.h
+#   - Ausgabe : bin\KHEDIT.EXE (16-Bit MS-DOS)
+#
+#   Hinweis zum Build-Ziel: Die installierte wcc-Build unterstuetzt kein
+#   Tiny-Speichermodell (Flag -mt existiert nicht). Eine echte 16-Bit-Tiny-
+#   .COM kann deshalb nicht erzeugt werden. Das Build-Ziel ist daher eine
+#   16-Bit DOS .EXE im Small-Speichermodell (Default von wcc). Das Assembler-
+#   Modul ui.asm verwendet weiterhin -mt (Tiny) und linkt problemlos in die .EXE.
+
+# 3. Namens-Konvention (C/ASM-Interop)
+#   - Open Watcom __cdecl praefiziert Symbole im Objektfile mit einem
+#     fuehrenden Unterstrich (z. B. ui_init -> _ui_init).
+#   - ui.h : ASM-Symbole als extern OHNE fuehrenden Unterstrich deklarieren
+#            (Quelltext-Name; wcc ergaenzt den Unterstrich automatisch).
+#   - ui.asm : Symbole als PUBLIC MIT fuehrendem Unterstrich definieren,
+#              passend zu den _ui_xxx-Prozedur- und Daten-Definitionen.
+#   - Alle C-Funktionen verwenden __cdecl (KH_CDECL).
+
+# 4. Build-Pruefung nach Dateiänderungen
+#   - Nach Änderungen an .c/.asm/.h: immer 'build.bat' (oder 'wmake') ausfuehren
+#     und sicherstellen, dass der Build sauber durchläuft.
+#   - Vor Commit: 'build.bat clean' && 'build.bat' (bzw. 'wmake clean' && 'wmake').
+
+# 5. Ausgabeordner bin\
+#   - Fertiges Binary muss im Ordner bin\ liegen (bin\KHEDIT.EXE).
+#   - Build-Skripte erstellen bin\ bei Bedarf (mkdir bin).
+
+# 6. Code-Stil
+#   - Header-Guards: #ifndef / #define / #endif (projekt-spezifisch, z. B. KH_UI_H)
+#   - Typen: unsigned char für Attribut-Bytes, int für Koordinaten
+#   - Calling Convention: KH_CDECL (__cdecl) für alle ASM-Exporte
+#   - 16-Bit, kleines Speichermodell (maximal 64 KB Datensegment pro Segment)
+#   - Keine C++-Features (reines C mit Assembler-Interop)
+
+# 7. Zeitstempel der fertigen Datei
+#   - Nach erfolgreichem Build den Zeitstempel der Datei in bin\ auf
+#     28.05.1986 01:31 setzen (CreationTime und LastWriteTime, z. B. via
+#     PowerShell Set-ItemProperty).
+
+# 8. Wichtige Dateien
+#   - src/KHEdit/khedit.c   - Haupt-C-Quelle
+#   - src/KHEdit/ui.asm     - Assembler-Modul
+#   - src/KHEdit/ui.h       - C/ASM Interface-Header
+#   - build.bat             - Batch-Build-Skript (empfohlen)
+#   - Makefile              - Makefile-Build (Alternative, wmake/make)
+#   - .clineignore          - Ausschlussmuster für Build-Artifakte
+#   - .clinerules           - Diese Datei
